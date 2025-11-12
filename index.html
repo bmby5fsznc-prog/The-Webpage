@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plant Cell Adventure</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #e8f5e9;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #2e7d32;
+        text-align: center;
+        font-size: 2.5em;
+      }
+
+      .menu {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 30px;
+        gap: 20px;
+      }
+      .menu-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        width: 100%;
+      }
+      .menu-item {
+        background-color: #4caf50;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.3s;
+        user-select: none;
+        border: none;
+        text-decoration: none;
+        display: block;
+      }
+      .menu-item:hover {
+        transform: scale(1.05);
+        background-color: #2e7d32;
+      }
+
+      .menu-bottom {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+      .menu-bottom .menu-item {
+        width: 250px;
+      }
+
+      /* star styles and explosion animation */
+      .star {
+        position: fixed;
+        width: 30px;
+        height: 30px;
+        pointer-events: none;
+        transform-origin: center;
+        z-index: 9999;
+        animation: explode 3s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+        will-change: transform, opacity;
+        filter: drop-shadow(0 6px 10px rgba(46, 125, 50, 0.15));
+      }
+      .star svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      @keyframes explode {
+        0% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1) rotate(0deg);
+        }
+        60% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(0.6)
+            rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🌱 Plant Cell Explorer 🔬</h1>
+
+      <div class="menu">
+        <!-- First row of buttons -->
+        <div class="menu-row">
+          <a
+            href="https://bmby5fsznc-prog.github.io/The-Quiz-Page/"
+            class="menu-item"
+            aria-label="Quiz Challenge"
+          >
+            <h2>Quiz Challenge</h2>
+            <p>Test your knowledge about plant cell organelles!</p>
+          </a>
+          <a
+            href="https://bmby5fsznc-prog.github.io/Interactive-Games/"
+            class="menu-item"
+            aria-label="Interactive Games"
+          >
+            <h2>Interactive Games</h2>
+            <p>Learn while playing fun cell games!</p>
+          </a>
+        </div>
+
+        <!-- Bottom centered Study Guide button -->
+        <div class="menu-bottom">
+          <a
+            href="https://bmby5fsznc-prog.github.io/Study-Guide/"
+            class="menu-item"
+            aria-label="Study Guide"
+          >
+            <h2>Study Guide</h2>
+            <p>Review key concepts and diagrams!</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const STAR_SVG =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#b9f6ca" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>';
+        const STAR_SIZE = 30;
+
+        function createStar(x, y, dx, dy) {
+          const el = document.createElement("div");
+          el.className = "star";
+          el.innerHTML = STAR_SVG;
+          el.style.left = x - STAR_SIZE / 2 + "px";
+          el.style.top = y - STAR_SIZE / 2 + "px";
+          el.style.setProperty("--dx", dx + "px");
+          el.style.setProperty("--dy", dy + "px");
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3000);
+        }
+
+        function explodeAt(x, y, count = 12, spread = 120) {
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 40 + Math.random() * spread;
+            const dx = Math.cos(angle) * distance;
+            const dy = Math.sin(angle) * distance;
+            createStar(x, y, dx, dy);
+          }
+        }
+
+        // Adds explosion effect (non-blocking navigation)
+        document.querySelectorAll(".menu-item").forEach((item) => {
+          item.addEventListener("click", (e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            explodeAt(r.left + r.width / 2, r.top + r.height / 2, 10, 100);
+            // navigation occurs instantly due to <a> link
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
